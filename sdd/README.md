@@ -1,4 +1,4 @@
-# SDD · 万物互动实验室（Elpis Playlab）
+# SDD · 万物互联实验室（Elpis Playlab）
 
 沿用 Elpis 仓库约定：**`spec → plan → tasks → implement`**。目录名固定为 `sdd/`，写代码只发生在 `implement` 阶段。
 

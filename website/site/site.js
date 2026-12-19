@@ -17,8 +17,8 @@
     root.lang = value === 'zh' ? 'zh-CN' : 'en';
     document.title =
       value === 'zh'
-        ? 'Playlab · 说出一个原理，得到一张能玩的图'
-        : 'Playlab · Name a principle. Get a picture you can play with.';
+        ? '万物互联实验室 · Playlab'
+        : 'Playlab · Everything Connected Lab';
     if (persist) {
       try {
         localStorage.setItem(KEY, value);

@@ -25,10 +25,9 @@
       @generate="handleGenerate"
       @open-plaza="showPlaza = true"
       @open-photo="showPhoto = true"
-      @open-pro="showPro = true"
     />
 
-    <!-- Quick Flagship Strip (left below HUD) -->
+    <!-- 标题、挑战与实时读数：横排在演示画面正上方 -->
     <div v-if="currentSpec" class="pl-title-strip">
       <div class="pl-title-row">
         <span class="pl-subject-tag" :style="{ background: accentColor }">
@@ -70,6 +69,7 @@
         <span class="pl-challenge-dot" :style="{ background: accentColor }"></span>
         <span>{{ currentSpec.challenge }}</span>
       </div>
+      <ReadoutBar :items="currentSpec.readouts || []" :values="readoutValues" :raw-numbers="isGenerated" />
     </div>
 
     <!-- 模型对原理的分析 -->
@@ -90,35 +90,20 @@
     </transition>
 
     <!-- 在线演示（GitHub Pages）提示：数据是预生成的，不调用模型 -->
-    <div v-if="demoInfo" class="pl-demo-badge">
+    <div
+      v-if="demoInfo"
+      class="pl-demo-badge"
+      :title="`不调用模型：输入原理会从 ${demoInfo.count} 个预生成实验中匹配`"
+    >
       <strong>在线演示 · 模拟数据</strong>
-      <span>不调用模型：输入原理会从 {{ demoInfo.count }} 个预生成实验中匹配</span>
       <nav>
         <a v-if="demoInfo.homeUrl" :href="demoInfo.homeUrl">← 官网</a>
         <a :href="demoInfo.repoUrl" target="_blank" rel="noopener">GitHub →</a>
       </nav>
     </div>
 
-    <!-- Quick Experiment Switcher (left vertical pills) -->
-    <nav class="pl-quick-nav" aria-label="经典实验快速切换">
-      <button
-        v-for="item in featuredList"
-        :key="item.id"
-        class="pl-quick-item"
-        :class="{ active: item.id === currentSpec?.id }"
-        :style="item.id === currentSpec?.id ? { borderColor: item.accentColor, color: item.accentColor } : {}"
-        @click="loadExperiment(item.id)"
-      >
-        <span class="pl-quick-icon">{{ templateIcon(item.template) }}</span>
-        <span class="pl-quick-text">{{ item.title.replace(/实验台|环形公路|电路台| · 借东风|有多可怕/g, '') }}</span>
-      </button>
-    </nav>
-
     <!-- 4-Agent SSE Generation Pipeline -->
     <AgentPipeline :visible="pipelineVisible" :steps="agentSteps" :error="genError" @close="pipelineVisible = false" />
-
-    <!-- Right-side Live Readouts -->
-    <ReadoutBar :items="currentSpec?.readouts || []" :values="readoutValues" :raw-numbers="isGenerated" />
 
     <!-- Bottom Floating Control Dock -->
     <ControlDock
@@ -131,8 +116,8 @@
       @reset="handleReset"
     />
 
-    <!-- Drawers & Modals -->
-    <PlazaDrawer
+    <!-- 常驻左侧的广场 -->
+    <PlazaPanel
       :open="showPlaza"
       :items="experiments"
       :current-id="currentSpec?.id || ''"
@@ -155,7 +140,6 @@
       @close="showPhoto = false"
       @generate="handleGenerate"
     />
-    <ProModal :open="showPro" @close="showPro = false" />
   </div>
 </template>
 
@@ -166,11 +150,10 @@ import TopHud from './components/TopHud.vue';
 import AgentPipeline from './components/AgentPipeline.vue';
 import ReadoutBar from './components/ReadoutBar.vue';
 import ControlDock from './components/ControlDock.vue';
-import PlazaDrawer from './components/PlazaDrawer.vue';
+import PlazaPanel from './components/PlazaPanel.vue';
 import ShareModal from './components/ShareModal.vue';
 import EvalModal from './components/EvalModal.vue';
 import PhotoModal from './components/PhotoModal.vue';
-import ProModal from './components/ProModal.vue';
 import { PlaylabStage } from './engine/stage.js';
 import './styles/lab.less';
 
@@ -188,7 +171,6 @@ const showPlaza = ref(false);
 const showShare = ref(false);
 const showEval = ref(false);
 const showPhoto = ref(false);
-const showPro = ref(false);
 const saveNotice = ref(false);
 const showExplain = ref(false);
 const genStage = ref(null);
@@ -213,6 +195,13 @@ function measureDock() {
   const apply = () => {
     if (dock) dockInset.value = Math.round(dock.getBoundingClientRect().height) + 30;
     if (strip) topInset.value = Math.round(strip.getBoundingClientRect().bottom) + 10;
+    // 手写场景画在全屏画布上：让它在广场右侧、读数条下方的空白区域里居中
+    const plaza = document.querySelector('.pl-plaza');
+    const docked = plaza && getComputedStyle(plaza).visibility !== 'hidden' && window.innerWidth > 960;
+    stage?.setInsets({
+      left: docked ? Math.round(plaza.getBoundingClientRect().right) : 0,
+      top: strip ? Math.max(0, Math.round(strip.getBoundingClientRect().bottom) - 136) : 0,
+    });
   };
   apply();
   if (typeof ResizeObserver === 'undefined') return;
@@ -249,27 +238,10 @@ async function handleRepair(errorMessage) {
 }
 
 const accentColor = computed(() => currentSpec.value?.accentColor || '#d97706');
-const featuredList = computed(() => experiments.value.filter((i) => i.meta?.featured).slice(0, 7));
 
 function subjectLabel(s) {
   const map = { math: '数学', physics: '物理', traffic: '交通', finance: '经济', history: '历史', science: '通识' };
   return map[s] || '通识';
-}
-
-function templateIcon(t) {
-  const map = {
-    chicken_rabbit: '🐔',
-    buoyancy: '⛵',
-    circuit: '💡',
-    traffic: '🚗',
-    compound: '📈',
-    chibi: '🔥',
-    flight: '✈️',
-    poker_gto: '🃏',
-    formula_lab: '🧪',
-    generated: '✨',
-  };
-  return map[t] || '🧪';
 }
 
 function applySpec(spec) {

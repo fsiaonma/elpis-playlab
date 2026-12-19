@@ -122,7 +122,7 @@ async function handle(url, init) {
 
   if (route === 'config') {
     return ok({
-      name: 'Playlab · 万物互动实验室（在线演示）',
+      name: 'Playlab · 万物互联实验室（在线演示）',
       llmEnabled: false,
       model: 'demo',
       sceneFrameHtml: DATA.sceneFrameHtml,

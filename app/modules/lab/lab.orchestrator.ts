@@ -755,7 +755,7 @@ export class LabOrchestratorService {
             {
               role: 'system',
               content:
-                '你是万物互动实验室的拆解与设计 Agent。严格返回 JSON，不要输出多余文字。' +
+                '你是万物互联实验室的拆解与设计 Agent。严格返回 JSON，不要输出多余文字。' +
                 '字段：template(chicken_rabbit|buoyancy|circuit|traffic|compound|chibi|flight|poker_gto|formula_lab)、' +
                 'subject(math|physics|traffic|finance|history|science)、' +
                 'title(<=16字)、subtitle(<=30字)、grade(<=10字)、challenge(<=34字)、ahaLine(<=34字)。' +

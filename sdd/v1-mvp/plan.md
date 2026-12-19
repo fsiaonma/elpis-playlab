@@ -1,4 +1,4 @@
-# Plan · 万物互动实验室（v1 MVP）
+# Plan · 万物互联实验室（v1 MVP）
 
 ## 1. 技术架构总览
 
@@ -83,10 +83,9 @@ elpis-playlab/
 │           ├── AgentPipeline.vue
 │           ├── ReadoutBar.vue
 │           ├── ControlDock.vue
-│           ├── PlazaDrawer.vue
+│           ├── PlazaPanel.vue
 │           ├── ShareModal.vue
 │           ├── EvalModal.vue
-│           ├── PhotoModal.vue
-│           └── ProModal.vue
+│           └── PhotoModal.vue
 └── scripts/test-lab.js
 ```

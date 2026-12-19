@@ -1,6 +1,6 @@
 <template>
   <header class="pl-hud">
-    <div class="pl-brand" @click="$emit('open-plaza')">
+    <div class="pl-brand">
       <!-- Playlab 图标：烧瓶里一个播放键，底色跟随当前实验的主题色 -->
       <svg class="pl-brand-icon" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="8" :fill="accentColor" />
@@ -11,7 +11,7 @@
         <path d="M14.1 16.9v5.4a.6.6 0 0 0 .9.5l4.5-2.7a.6.6 0 0 0 0-1l-4.5-2.7a.6.6 0 0 0-.9.5z" fill="#04131d" />
       </svg>
       <span class="pl-brand-name">Playlab</span>
-      <span class="pl-brand-sub">万物互动实验室</span>
+      <span class="pl-brand-sub">万物互联实验室</span>
     </div>
 
     <form class="pl-prompt-bar" @submit.prevent="submit">
@@ -42,8 +42,8 @@
     </form>
 
     <div class="pl-hud-actions">
-      <button class="pl-pill-btn" @click="$emit('open-plaza')">广场</button>
-      <button class="pl-pill-btn pl-pill-pro" @click="$emit('open-pro')">Pro</button>
+      <!-- 桌面端广场常驻左侧，这个按钮只在窄屏出现 -->
+      <button class="pl-pill-btn pl-plaza-toggle" @click="$emit('open-plaza')">广场</button>
     </div>
   </header>
 </template>
@@ -57,7 +57,7 @@ const props = defineProps({
   demo: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(['generate', 'open-plaza', 'open-photo', 'open-pro']);
+const emit = defineEmits(['generate', 'open-plaza', 'open-photo']);
 const draft = ref('');
 
 function submit() {

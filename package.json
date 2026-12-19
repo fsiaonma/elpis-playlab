@@ -1,7 +1,7 @@
 {
   "name": "elpis-playlab",
   "version": "0.1.0",
-  "description": "万物互动实验室（Elpis Playlab）— 把课本/概念 15 秒变成能玩的 2.5D 小实验",
+  "description": "万物互联实验室（Elpis Playlab）— 把课本/概念 15 秒变成能玩的 2.5D 小实验",
   "private": true,
   "scripts": {
     "build:modules": "tsc -p tsconfig.json",

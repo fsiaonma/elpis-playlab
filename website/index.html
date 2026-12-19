@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="dark">
-	<title>Playlab · Name a principle. Get a picture you can play with.</title>
+	<title>Playlab · Everything Connected Lab</title>
 	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2338bdf8'/%3E%3Cg fill='none' stroke='%2304131d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.6 6.6h6.8'/%3E%3Cpath d='M14 6.6v6.1L8.4 22.4a2.1 2.1 0 0 0 1.8 3.2h11.6a2.1 2.1 0 0 0 1.8-3.2L18 12.7V6.6'/%3E%3C/g%3E%3Cpath d='M14.1 16.9v5.4a.6.6 0 0 0 .9.5l4.5-2.7a.6.6 0 0 0 0-1l-4.5-2.7a.6.6 0 0 0-.9.5z' fill='%2304131d'/%3E%3C/svg%3E">
 	<meta name="description" content="Playlab turns any principle you type into an interactive explainer: a model analyses the mechanism, writes the animation for it, and the code is executed and checked before you see it. Built on Elpis.">
 	<link rel="stylesheet" href="site/site.css">
@@ -27,10 +27,10 @@
 	<main class="wrap">
 		<section class="hero">
 			<div class="hero-text">
-				<p class="eyebrow"><i></i><span data-l="en">Interactive explainers · Built on Elpis</span><span data-l="zh">万物互动实验室 · 基于 Elpis</span></p>
+				<p class="eyebrow"><i></i><span data-l="en">Name a principle. Play with it.</span><span data-l="zh">说出一个原理，得到一张能玩的图</span></p>
 				<h1>
-					<span data-l="en">Name a <em>principle</em>.<br>Play with it.</span>
-					<span data-l="zh">说出一个<em>原理</em>，<br>得到一张能玩的图</span>
+					<span data-l="en">Everything <em>Connected</em> Lab</span>
+					<span data-l="zh">万物<em>互联</em>实验室</span>
 				</h1>
 				<p class="lead">
 					<span data-l="en">Type any principle — how tides form, why a bulb lights up, diminishing marginal utility. A model works out the mechanism, writes an animation for that exact principle, and the code is executed and checked before it reaches you. Drag the sliders and watch cause turn into effect.</span>
@@ -110,7 +110,7 @@
 			<div class="chapters">
 				<article class="chapter" style="--c:#38bdf8"><small><i></i>01</small><h3><span data-l="en">Any principle</span><span data-l="zh">任意原理输入</span></h3><p><span data-l="en">No preset list. The prompt goes straight to the model, which decides what to draw and what to make adjustable.</span><span data-l="zh">没有预设清单。输入直接交给模型，由它决定画什么、哪些量可以调。</span></p></article>
 				<article class="chapter" style="--c:#a78bfa"><small><i></i>02</small><h3><span data-l="en">Real controls</span><span data-l="zh">真正起作用的控件</span></h3><p><span data-l="en">Sliders, switches, option groups, and action buttons, with ranges chosen to match the real world. Scene presets jump to the interesting cases.</span><span data-l="zh">滑块、开关、选项组和动作按钮，数值范围按真实世界的量级设定。场景预设可以一键跳到最有看头的情形。</span></p></article>
-				<article class="chapter" style="--c:#34d399"><small><i></i>03</small><h3><span data-l="en">Live readouts</span><span data-l="zh">实时读数</span></h3><p><span data-l="en">Key quantities are computed by the same code that draws the scene and shown beside it, so the numbers and the picture never disagree.</span><span data-l="zh">关键数值由绘制画面的同一段代码算出并显示在旁边，数字和画面不会各说各话。</span></p></article>
+				<article class="chapter" style="--c:#34d399"><small><i></i>03</small><h3><span data-l="en">Live readouts</span><span data-l="zh">实时读数</span></h3><p><span data-l="en">Key quantities are computed by the same code that draws the scene and shown in a row above it, so the numbers and the picture never disagree.</span><span data-l="zh">关键数值由绘制画面的同一段代码算出并横排显示在画面上方，数字和画面不会各说各话。</span></p></article>
 				<article class="chapter" style="--c:#fbbf24"><small><i></i>04</small><h3><span data-l="en">Explanation card</span><span data-l="zh">原理讲解卡</span></h3><p><span data-l="en">Each scene carries the model's analysis: the principle in plain words, the causal steps, and the simplified model used for the numbers.</span><span data-l="zh">每个画面都附带模型的分析：用大白话讲的原理、因果步骤，以及计算所用的简化模型。</span></p></article>
 				<article class="chapter" style="--c:#fb7185"><small><i></i>05</small><h3><span data-l="en">Sandboxed scenes</span><span data-l="zh">沙箱运行</span></h3><p><span data-l="en">Model-written code runs in an iframe without same-origin access, and is rejected up front if it touches the DOM, timers, or the network.</span><span data-l="zh">模型写的代码只在没有同源权限的 iframe 里运行；只要碰了 DOM、定时器或网络，生成阶段就会被直接拒绝。</span></p></article>
 				<article class="chapter" style="--c:#7dd3fc"><small><i></i>06</small><h3><span data-l="en">Bring your own model</span><span data-l="zh">模型可换</span></h3><p><span data-l="en">Any OpenAI-compatible endpoint works. Switch models by editing one field, or use a separate model just for writing the scene code.</span><span data-l="zh">任何兼容 OpenAI 接口的服务都可以接入。改一个字段就能换模型，也可以单独指定写画面代码的模型。</span></p></article>

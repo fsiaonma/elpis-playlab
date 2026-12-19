@@ -23,7 +23,7 @@ export class LabController extends BaseController {
   @Get('config')
   getConfig() {
     return this.success({
-      name: 'Playlab · 万物互动实验室',
+      name: 'Playlab · 万物互联实验室',
       llmEnabled: this.orchestrator.hasLlmConfigured(),
       model: this.generative.modelName(),
       sceneFrameHtml: SCENE_FRAME_HTML,

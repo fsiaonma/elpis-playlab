@@ -5,6 +5,6 @@ if (!process.env.PORT) {
 const { serverStart } = require('@fsiaonma/elpis');
 
 serverStart({
-  name: 'Playlab · 万物互动实验室',
+  name: 'Playlab · 万物互联实验室',
   homePage: '/view/lab',
 });

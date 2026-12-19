@@ -42,6 +42,9 @@ export class PlaylabStage {
     this.lastEmit = 0;
     this.w = 800;
     this.h = 600;
+    // 被常驻面板占掉的区域（左侧广场、顶部读数条），场景在剩余区域内布局
+    this.insetLeft = 0;
+    this.insetTop = 0;
 
     this._onResize = () => this.resize();
     this._onClick = (e) => this.handleClick(e);
@@ -65,6 +68,11 @@ export class PlaylabStage {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  setInsets({ left = 0, top = 0 } = {}) {
+    this.insetLeft = Math.max(0, left);
+    this.insetTop = Math.max(0, top);
+  }
+
   loadSpec(spec, params) {
     this.spec = spec;
     this.params = { ...params };
@@ -85,8 +93,8 @@ export class PlaylabStage {
 
   handleClick(e) {
     const rect = this.canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+    const mx = e.clientX - rect.left - this.insetLeft;
+    const my = e.clientY - rect.top - this.insetTop;
     this.scene?.handleClick?.(mx, my, this.params, this.onParamChange);
   }
 
@@ -108,7 +116,17 @@ export class PlaylabStage {
 
       drawStudioBackdrop(this.ctx, this.w, this.h, this.spec?.accentColor || '#38bdf8', this.elapsed);
       if (this.scene?.render) {
-        this.scene.render(this.ctx, this.w, this.h, this.elapsed, this.params, this.readouts);
+        this.ctx.save();
+        this.ctx.translate(this.insetLeft, this.insetTop);
+        this.scene.render(
+          this.ctx,
+          Math.max(320, this.w - this.insetLeft),
+          Math.max(320, this.h - this.insetTop),
+          this.elapsed,
+          this.params,
+          this.readouts,
+        );
+        this.ctx.restore();
       }
 
       this.rafId = requestAnimationFrame(loop);
