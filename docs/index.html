@@ -1,16 +1,278 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="dark">
+<html lang="en" data-lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="color-scheme" content="dark">
-	<meta name="description" content="Playlab 万物互动实验室在线演示：输入一个原理，得到一张能拖滑块的互动讲解图。演示版使用预生成数据，不调用模型。">
-	<title>Playlab · 万物互动实验室（在线演示）</title>
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
-  <script type="module" crossorigin src="./assets/index-B5CcirJU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-zkQjqtCe.css">
+	<title>Playlab · Name a principle. Get a picture you can play with.</title>
+	<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2338bdf8'/%3E%3Cg fill='none' stroke='%2304131d' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 7h6'/%3E%3Cpath d='M14 7v7l-5.2 9a1.6 1.6 0 0 0 1.4 2.4h11.6a1.6 1.6 0 0 0 1.4-2.4L18 14V7'/%3E%3Cpath d='M11.5 19.5h9'/%3E%3C/g%3E%3C/svg%3E">
+	<meta name="description" content="Playlab turns any principle you type into an interactive explainer: a model analyses the mechanism, writes the animation for it, and the code is executed and checked before you see it. Built on Elpis.">
+	<link rel="stylesheet" href="site/site.css">
 </head>
-<body style="margin: 0;">
-	<div id="root"></div>
+<body>
+	<header class="bar">
+		<a class="brand" href="./"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#38bdf8"/><g fill="none" stroke="#04131d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7h6"/><path d="M14 7v7l-5.2 9a1.6 1.6 0 0 0 1.4 2.4h11.6a1.6 1.6 0 0 0 1.4-2.4L18 14V7"/><path d="M11.5 19.5h9"/></g></svg>Elpis Playlab</a>
+		<span class="sp"></span>
+		<nav class="nav">
+			<a class="on" href="./"><span data-l="en">Home</span><span data-l="zh">首页</span></a>
+			<a href="#features"><span data-l="en">Features</span><span data-l="zh">核心能力</span></a>
+			<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a>
+			<a class="keep" href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">线上体验</span></a>
+			<a class="keep" href="https://github.com/fsiaonma/elpis-playlab" rel="noopener noreferrer">GitHub</a>
+			<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+		</nav>
+		<div class="seg" role="group" aria-label="Language / 语言"><button type="button" data-set="en">EN</button><button type="button" data-set="zh">中文</button></div>
+	</header>
+
+	<main class="wrap">
+		<section class="hero">
+			<div class="hero-text">
+				<p class="eyebrow"><i></i><span data-l="en">Interactive explainers · Built on Elpis</span><span data-l="zh">万物互动实验室 · 基于 Elpis</span></p>
+				<h1>
+					<span data-l="en">Name a <em>principle</em>.<br>Play with it.</span>
+					<span data-l="zh">说出一个<em>原理</em>，<br>得到一张能玩的图</span>
+				</h1>
+				<p class="lead">
+					<span data-l="en">Type any principle — how tides form, why a bulb lights up, diminishing marginal utility. A model works out the mechanism, writes an animation for that exact principle, and the code is executed and checked before it reaches you. Drag the sliders and watch cause turn into effect.</span>
+					<span data-l="zh">输入任意一个原理或道理：潮汐是怎么形成的、电灯为什么会亮、边际效用递减。模型先分析它的机制，再为这个原理现写一段动画，代码真实运行校验通过后才交给你。拖动滑块，看原因怎样变成结果。</span>
+				</p>
+				<div class="actions">
+					<a class="btn btn-main" href="demo/"><span data-l="en">Try live demo</span><span data-l="zh">线上体验</span> <b>→</b></a>
+					<a class="btn" href="#start"><span data-l="en">Run it yourself</span><span data-l="zh">本地运行</span></a>
+					<a class="btn" href="https://github.com/fsiaonma/elpis-playlab" rel="noopener noreferrer">GitHub</a>
+				</div>
+				<div class="install">
+					<code><em>$</em> git clone https://github.com/fsiaonma/elpis-playlab.git</code>
+					<button type="button" data-copy="git clone https://github.com/fsiaonma/elpis-playlab.git"><span data-l="en">Copy</span><span data-l="zh">复制</span></button>
+				</div>
+			</div>
+
+			<figure class="shot">
+				<a href="demo/" aria-label="Open the Playlab live demo">
+					<div class="shot-bar"><i></i><i></i><i></i><span>fsiaonma.github.io/elpis-playlab/demo/</span></div>
+					<img src="screenshots/tides.jpg" width="1440" height="860" alt="Playlab showing an interactive tide explainer: Earth with two tidal bulges, the Moon and Sun, sliders for Moon distance and rotation speed, and live readouts" decoding="async">
+				</a>
+			</figure>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Why</span><span data-l="zh">为什么</span></p>
+				<h2><span data-l="en">A paragraph tells you. A picture you can push shows you.</span><span data-l="zh">一段话是告诉你，一张能拨动的图是让你看见。</span></h2>
+				<p>
+					<span data-l="en">Most explainers pick from a fixed set of templates, so anything outside the set gets a generic chart. Playlab writes a new scene for each principle instead.</span>
+					<span data-l="zh">多数“互动讲解”只能从几个固定模板里挑一个，模板之外的原理只能套一张通用图表。Playlab 为每个原理现写一个新的画面。</span>
+				</p>
+			</div>
+			<div class="promises">
+				<article class="promise">
+					<b>01</b>
+					<h3><span data-l="en">Written for your principle</span><span data-l="zh">为你的原理现写</span></h3>
+					<p>
+						<span data-l="en">The model breaks the principle into a causal chain, designs the controls and readouts, then writes the Canvas animation from scratch. <strong>A soap molecule, a tidal bulge, and a supply curve each get their own drawing.</strong></span>
+						<span data-l="zh">模型把原理拆成因果链，设计控件和读数，再从零写出 Canvas 动画。<strong>肥皂分子、潮汐隆起、供求曲线，各有各的画法。</strong></span>
+					</p>
+				</article>
+				<article class="promise">
+					<b>02</b>
+					<h3><span data-l="en">Executed before you see it</span><span data-l="zh">先跑通，再给你看</span></h3>
+					<p>
+						<span data-l="en">Generated code runs in an isolated process at every slider's minimum and maximum. Crashes, invalid numbers, and controls that change nothing are sent back to the model to fix, for up to two rounds. If it still fails, you get a clear error rather than an empty shell.</span>
+						<span data-l="zh">生成的代码会在隔离进程里真实执行，每个滑块的最小值和最大值各跑一遍。报错、无效读数、拨了没反应的控件都会交还给模型修复，最多两轮；仍然失败就明确报错，不会退回成空壳。</span>
+					</p>
+					<div class="badges">
+						<span class="badge" style="--c:#38bdf8"><i></i>analyse</span>
+						<span class="badge" style="--c:#a78bfa"><i></i>write</span>
+						<span class="badge" style="--c:#34d399"><i></i>execute</span>
+						<span class="badge" style="--c:#fbbf24"><i></i>repair</span>
+					</div>
+				</article>
+				<article class="promise">
+					<b>03</b>
+					<h3><span data-l="en">Honest about its limits</span><span data-l="zh">边界说在明处</span></h3>
+					<p>
+						<span data-l="en">The automatic check proves a scene runs and its controls matter. It does not prove the science is right, and each scene says so. Generation takes 20 to 60 seconds, and the result depends heavily on which model you choose.</span>
+						<span data-l="zh">自动校验只能证明画面能运行、控件有效，不能证明科学上完全准确，每个画面的讲解里都写明了这一点。一次生成需要 20 到 60 秒，效果好坏很大程度取决于选用的模型。</span>
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="features">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Capabilities</span><span data-l="zh">核心能力</span></p>
+				<h2><span data-l="en">From one sentence to a working experiment</span><span data-l="zh">从一句话到一个能动手的实验</span></h2>
+				<p>
+					<span data-l="en">Physics, economics, biology, everyday sayings: the input is free text, and the output is always something you can operate.</span>
+					<span data-l="zh">物理、经济、生物、生活里的道理都可以：输入是自由文本，输出始终是一个可以动手操作的画面。</span>
+				</p>
+			</div>
+			<div class="chapters">
+				<article class="chapter" style="--c:#38bdf8"><small><i></i>01</small><h3><span data-l="en">Any principle</span><span data-l="zh">任意原理输入</span></h3><p><span data-l="en">No preset list. The prompt goes straight to the model, which decides what to draw and what to make adjustable.</span><span data-l="zh">没有预设清单。输入直接交给模型，由它决定画什么、哪些量可以调。</span></p></article>
+				<article class="chapter" style="--c:#a78bfa"><small><i></i>02</small><h3><span data-l="en">Real controls</span><span data-l="zh">真正起作用的控件</span></h3><p><span data-l="en">Sliders, switches, option groups, and action buttons, with ranges chosen to match the real world. Scene presets jump to the interesting cases.</span><span data-l="zh">滑块、开关、选项组和动作按钮，数值范围按真实世界的量级设定。场景预设可以一键跳到最有看头的情形。</span></p></article>
+				<article class="chapter" style="--c:#34d399"><small><i></i>03</small><h3><span data-l="en">Live readouts</span><span data-l="zh">实时读数</span></h3><p><span data-l="en">Key quantities are computed by the same code that draws the scene and shown beside it, so the numbers and the picture never disagree.</span><span data-l="zh">关键数值由绘制画面的同一段代码算出并显示在旁边，数字和画面不会各说各话。</span></p></article>
+				<article class="chapter" style="--c:#fbbf24"><small><i></i>04</small><h3><span data-l="en">Explanation card</span><span data-l="zh">原理讲解卡</span></h3><p><span data-l="en">Each scene carries the model's analysis: the principle in plain words, the causal steps, and the simplified model used for the numbers.</span><span data-l="zh">每个画面都附带模型的分析：用大白话讲的原理、因果步骤，以及计算所用的简化模型。</span></p></article>
+				<article class="chapter" style="--c:#fb7185"><small><i></i>05</small><h3><span data-l="en">Sandboxed scenes</span><span data-l="zh">沙箱运行</span></h3><p><span data-l="en">Model-written code runs in an iframe without same-origin access, and is rejected up front if it touches the DOM, timers, or the network.</span><span data-l="zh">模型写的代码只在没有同源权限的 iframe 里运行；只要碰了 DOM、定时器或网络，生成阶段就会被直接拒绝。</span></p></article>
+				<article class="chapter" style="--c:#7dd3fc"><small><i></i>06</small><h3><span data-l="en">Bring your own model</span><span data-l="zh">模型可换</span></h3><p><span data-l="en">Any OpenAI-compatible endpoint works. Switch models by editing one field, or use a separate model just for writing the scene code.</span><span data-l="zh">任何兼容 OpenAI 接口的服务都可以接入。改一个字段就能换模型，也可以单独指定写画面代码的模型。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Pipeline</span><span data-l="zh">它怎么工作</span></p>
+				<h2><span data-l="en">Four steps from sentence to scene</span><span data-l="zh">四步，从一句话变成一个画面</span></h2>
+			</div>
+			<div class="steps">
+				<article class="step"><h3><span data-l="en">Analyse</span><span data-l="zh">原理分析</span></h3><p><span data-l="en">The model explains the principle, lists the causal steps, and designs 2 to 4 controls and the readouts.</span><span data-l="zh">模型讲清原理、列出因果步骤，并设计 2 到 4 个控件和对应读数。</span></p></article>
+				<article class="step"><h3><span data-l="en">Write</span><span data-l="zh">画面编写</span></h3><p><span data-l="en">It writes the scene as plain JavaScript on Canvas 2D: an update function for the simulation and a render function for the drawing.</span><span data-l="zh">用原生 JavaScript 和 Canvas 2D 写出画面：一个推进模拟的 update 函数，一个负责绘制的 render 函数。</span></p></article>
+				<article class="step"><h3><span data-l="en">Execute</span><span data-l="zh">运行校验</span></h3><p><span data-l="en">The code runs against a recording canvas at several sizes and parameter extremes, checking errors, readouts, motion, and layout.</span><span data-l="zh">代码在多种画布尺寸和参数极值下真实运行，检查报错、读数、动画是否在动以及排版。</span></p></article>
+				<article class="step"><h3><span data-l="en">Repair</span><span data-l="zh">修复定稿</span></h3><p><span data-l="en">Problems go back to the model with line numbers, for up to two rounds. The best runnable version is kept and saved.</span><span data-l="zh">问题连同出错行号交还给模型，最多修两轮，保留并保存其中最好的可运行版本。</span></p></article>
+			</div>
+		</section>
+
+		<section class="section" id="start">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Get started</span><span data-l="zh">使用指南</span></p>
+				<h2><span data-l="en">Run it locally with your own model key</span><span data-l="zh">本地运行，接入自己的模型</span></h2>
+				<p>
+					<span data-l="en">Requires Node.js 22 or later. Playlab is an application built on the Elpis framework and expects it in a sibling directory.</span>
+					<span data-l="zh">需要 Node.js 22 或更高版本。Playlab 是基于 Elpis 框架的业务仓库，需要把 Elpis 克隆到同级目录。</span>
+				</p>
+			</div>
+			<div class="start">
+				<article class="panel">
+					<h3><span data-l="en">Run locally</span><span data-l="zh">本地启动</span></h3>
+					<div class="term"><pre>git clone https://github.com/fsiaonma/elpis.git
+git clone https://github.com/fsiaonma/elpis-playlab.git
+cd elpis &amp;&amp; npm install &amp;&amp; cd ../elpis-playlab
+npm install
+
+<span data-l="en"><span># add your model key</span></span><span data-l="zh"><span># 填入模型 apiKey</span></span>
+cp config/config.local.example.js config/config.local.js
+
+npm run build &amp;&amp; npm start
+<span data-l="en"><span># http://localhost:8031/view/lab</span></span><span data-l="zh"><span># 打开 http://localhost:8031/view/lab</span></span></pre></div>
+					<p>
+						<span data-l="en"><code>config/config.local.js</code> is ignored by git. Without a key, only the built-in offline experiments are available.</span>
+						<span data-l="zh"><code>config/config.local.js</code> 不进 git。不配置 apiKey 时只能使用内置的离线实验。</span>
+					</p>
+				</article>
+				<article class="panel">
+					<h3><span data-l="en">Choose a model</span><span data-l="zh">选择模型</span></h3>
+					<div class="term"><pre>// config/config.local.js
+module.exports = {
+  ai: { llm: { models: { qwen: {
+    model: <em>'deepseek-v4.1-flash'</em>,
+    apiKey: <em>'sk-...'</em>,
+    // codeModel: 'kimi-k3.1-pro',
+    // baseURL: 'https://...',
+  } } } },
+};</pre></div>
+					<p>
+						<span data-l="en">The default endpoint is Alibaba Cloud Bailian (DashScope), where one key can call several model families. Set <code>baseURL</code> to use any other OpenAI-compatible service.</span>
+						<span data-l="zh">默认接口是阿里云百炼，一把 key 可以调用多家模型。设置 <code>baseURL</code> 可以换成任何兼容 OpenAI 接口的服务。</span>
+					</p>
+					<p>
+						<span data-l="en">Compare models side by side with <code>scripts/try-generate.js</code>; run the checks with <code>npm run test:lab</code>.</span>
+						<span data-l="zh">用 <code>scripts/try-generate.js</code> 可以横向对比不同模型；<code>npm run test:lab</code> 运行测试。</span>
+					</p>
+				</article>
+			</div>
+			<dl class="facts">
+				<div>
+					<dt><span data-l="en">Models we measured</span><span data-l="zh">实测过的模型</span></dt>
+					<dd>
+						<span data-l="en">Scene quality depends almost entirely on how well the model writes code. In our runs <code>deepseek-v4.1-flash</code> passed 10 of 10 new principles at about 35 seconds each and is the default; <code>kimi-k3.1-pro</code> produced the most polished scenes but took about two minutes. The older <code>qwen-max</code> alias produced sparse pictures and is not recommended.</span>
+						<span data-l="zh">画面质量几乎完全取决于模型写代码的能力。实测中 <code>deepseek-v4.1-flash</code> 对 10 个新原理全部通过，平均约 35 秒，是默认模型；<code>kimi-k3.1-pro</code> 画面最精细，但要两分钟左右。旧别名 <code>qwen-max</code> 画出的画面很简陋，不建议使用。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">What the live demo is</span><span data-l="zh">线上体验说明</span></dt>
+					<dd>
+						<span data-l="en">The <a href="demo/">live demo</a> is the same interface running as static files. It does not call a model: it ships with 27 experiments (21 written by models, 6 hand-built), and a typed principle is matched to the closest one. Principles outside that set are reported as unavailable.</span>
+						<span data-l="zh"><a href="demo/">线上体验</a>是同一套界面的纯静态版本，不调用模型：内置 27 个实验（21 个由模型现写，6 个手写），输入的原理会匹配到其中最接近的一个，库里没有的原理会明确提示。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Known limits</span><span data-l="zh">已知局限</span></dt>
+					<dd>
+						<span data-l="en">Scientific accuracy is not verified automatically. Some scenes come out simpler than others, and labels occasionally overlap. Treat a scene as a starting point for understanding, not as a reference.</span>
+						<span data-l="zh">科学正确性没有自动验证。有的画面会比较简单，偶尔有文字重叠。请把它当作帮助理解的起点，而不是权威参考。</span>
+					</dd>
+				</div>
+				<div>
+					<dt><span data-l="en">Data</span><span data-l="zh">数据</span></dt>
+					<dd>
+						<span data-l="en">Generated experiments are saved as JSON files under <code>data/experiments</code> on your machine. The interface has no login, so keep it on a private network.</span>
+						<span data-l="zh">生成的实验以 JSON 文件保存在本机的 <code>data/experiments</code>。界面没有登录，请不要直接暴露到公网。</span>
+					</dd>
+				</div>
+			</dl>
+		</section>
+
+		<section class="section">
+			<div class="head">
+				<p class="kicker"><span data-l="en">Live demo</span><span data-l="zh">线上体验</span></p>
+				<h2><span data-l="en">Play with scenes models have already written</span><span data-l="zh">直接玩模型已经写好的画面</span></h2>
+				<p>
+					<span data-l="en">No install, no account, no model calls. Each scene below was generated from a single sentence and is shown exactly as it came out.</span>
+					<span data-l="zh">无需安装，无需账号，不调用模型。下面每个画面都由一句话生成，展示的就是生成出来的原样。</span>
+				</p>
+			</div>
+			<div class="previews">
+				<a class="preview" href="demo/?id=exp-abad4586">
+					<div class="preview-media"><img src="screenshots/rainbow.jpg" width="1440" height="860" alt="Interactive scene showing sunlight refracting and reflecting inside a water droplet to form a rainbow" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>01 · <span data-l="en">Physics</span><span data-l="zh">物理</span></small>
+						<h3><span data-l="en">Why a rainbow has seven colours</span><span data-l="zh">为什么彩虹有七种颜色</span></h3>
+						<p><span data-l="en">Follow sunlight into a water droplet and watch each colour leave at its own angle.</span><span data-l="zh">跟着阳光进入水滴，看每种颜色以各自的角度射出来。</span></p>
+						<span class="foot"><span data-l="en">Open scene →</span><span data-l="zh">打开画面 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/?id=exp-977aec3c">
+					<div class="preview-media"><img src="screenshots/inflation.jpg" width="1440" height="860" alt="Interactive scene showing money supply and goods supply driving prices up" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>02 · <span data-l="en">Economics</span><span data-l="zh">经济</span></small>
+						<h3><span data-l="en">How inflation happens</span><span data-l="zh">通货膨胀是怎么发生的</span></h3>
+						<p><span data-l="en">Print more money or cut the supply of goods, and see prices respond.</span><span data-l="zh">多印钱，或者减少货物供应，看物价怎样跟着变。</span></p>
+						<span class="foot"><span data-l="en">Open scene →</span><span data-l="zh">打开画面 →</span></span>
+					</div>
+				</a>
+				<a class="preview" href="demo/?id=exp-6b4e5f47">
+					<div class="preview-media"><img src="screenshots/soap.jpg" width="1440" height="860" alt="Interactive scene showing soap molecules surrounding an oil droplet and carrying it away" loading="lazy" decoding="async"></div>
+					<div class="preview-body">
+						<small>03 · <span data-l="en">Chemistry</span><span data-l="zh">化学</span></small>
+						<h3><span data-l="en">Why soap removes grease</span><span data-l="zh">肥皂为什么能洗掉油污</span></h3>
+						<p><span data-l="en">Add soap and watch its molecules wrap an oil droplet and carry it off.</span><span data-l="zh">加入肥皂，看肥皂分子把油滴包起来带走。</span></p>
+						<span class="foot"><span data-l="en">Open scene →</span><span data-l="zh">打开画面 →</span></span>
+					</div>
+				</a>
+			</div>
+			<p class="more"><a class="btn btn-main" href="demo/"><span data-l="en">Launch live demo</span><span data-l="zh">进入线上体验</span> <b>→</b></a></p>
+		</section>
+
+		<section class="section">
+			<div class="band">
+				<div>
+					<h2><span data-l="en">Runs on Elpis</span><span data-l="zh">跑在 Elpis 上</span></h2>
+					<p>
+						<span data-l="en">Module loading, configuration layers, the build pipeline, and the server come from the framework. Playlab is an application repository; Elpis is the NestJS + Vue framework underneath.</span>
+						<span data-l="zh">模块扫描、分层配置、构建流程和服务端都来自框架本身。Playlab 是一个业务仓库；Elpis 是它底层的 NestJS + Vue 框架。</span>
+					</p>
+				</div>
+				<a class="btn btn-main" href="https://fsiaonma.github.io/elpis/" rel="noopener noreferrer"><span data-l="en">About Elpis</span><span data-l="zh">了解 Elpis</span> <b>→</b></a>
+			</div>
+		</section>
+
+		<footer>
+			<p>
+				<a href="https://github.com/fsiaonma/elpis-playlab" rel="noopener noreferrer">Elpis Playlab</a> ·
+				<a href="demo/"><span data-l="en">Live Demo</span><span data-l="zh">线上体验</span></a> ·
+				<a href="#start"><span data-l="en">Guide</span><span data-l="zh">使用指南</span></a> ·
+				<a href="https://github.com/fsiaonma/elpis" rel="noopener noreferrer">Elpis</a>
+			</p>
+		</footer>
+	</main>
+	<script src="site/site.js" defer></script>
 </body>
 </html>

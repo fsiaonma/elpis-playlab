@@ -27,7 +27,7 @@ body,
   --glass-highlight: rgba(255, 255, 255, 0.22);
   /* 左右侧栏等宽，与中间画面框之间留相同的间距 */
   --pl-rail-edge: 14px;
-  --pl-rail-w: 138px;
+  --pl-rail-w: 156px;
   --pl-rail-gap: 18px;
   --pl-stage-side: calc(var(--pl-rail-edge) + var(--pl-rail-w) + var(--pl-rail-gap));
 }
@@ -441,6 +441,13 @@ body,
 .pl-quick-icon {
   font-size: 15px;
   line-height: 1;
+}
+
+.pl-quick-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Right Telemetry Readout Stack */
@@ -1372,13 +1379,18 @@ body,
     color: #fde68a;
     font-size: 12px;
   }
-  em {
-    color: #7dd3fc;
-    font-style: normal;
-    font-weight: 700;
+  nav {
+    display: flex;
+    gap: 12px;
   }
-  &:hover {
-    border-color: rgba(251, 191, 36, 0.75);
+  a {
+    color: #7dd3fc;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover {
+      color: #bae6fd;
+    }
   }
 }
 

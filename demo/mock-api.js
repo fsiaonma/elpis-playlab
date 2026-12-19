@@ -126,7 +126,7 @@ async function handle(url, init) {
       llmEnabled: false,
       model: 'demo',
       sceneFrameHtml: DATA.sceneFrameHtml,
-      demo: { repoUrl: REPO_URL, count: experiments.length },
+      demo: { repoUrl: REPO_URL, homeUrl: '../', count: experiments.length },
     });
   }
   if (route === 'list') return ok(clone(experiments));

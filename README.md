@@ -2,11 +2,11 @@
 
 输入任意一个原理或道理，模型分析它的机制，现写一张能拖滑块的互动讲解图。
 
-**在线演示：<https://fsiaonma.github.io/elpis-playlab/>**
+**官网：<https://fsiaonma.github.io/elpis-playlab/>　线上体验：<https://fsiaonma.github.io/elpis-playlab/demo/>**
 
-![潮汐实验截图](demo/screenshot.jpg)
+![潮汐实验截图](website/screenshots/tides.jpg)
 
-> 在线演示使用预生成的模拟数据，不调用模型：输入原理时会从 27 个现成实验里匹配最接近的一个。
+> 线上体验使用预生成的模拟数据，不调用模型：输入原理时会从 27 个现成实验里匹配最接近的一个。
 > 要输入任意原理现场生成，需要按下面的方式本地运行并配置模型。
 
 ## 它怎么工作
@@ -43,12 +43,13 @@ npm run build && npm start
 | `npm run dev` | 开发模式，前后端自动重载 |
 | `npm run build` | 编译后端和前端 |
 | `npm run test:lab` | 运行测试（含沙箱校验器） |
-| `npm run build:demo` | 构建静态演示版到 `docs/` |
+| `npm run build:demo` | 构建官网和线上体验到 `docs/` |
 | `npm run build:demo -- --snapshot` | 先用本地 `data/experiments` 刷新演示数据再构建 |
 
 ## 目录
 
 - `app/modules/lab/`：后端。`lab.generative.ts` 是生成链路和提示词，`lab.sandbox*.ts` 是运行校验，`lab.runtime.ts` 是画面运行时。
 - `app/pages/lab/`：前端页面。
-- `demo/`：静态演示版的入口、模拟后端和数据快照。
-- `docs/`：演示版构建产物，GitHub Pages 从这里发布。
+- `website/`：官网源文件（手写的静态页面）。
+- `demo/`：线上体验的入口、模拟后端和数据快照。
+- `docs/`：构建产物（官网在根目录，线上体验在 `docs/demo/`），推送后由 GitHub Actions 发布到 Pages。

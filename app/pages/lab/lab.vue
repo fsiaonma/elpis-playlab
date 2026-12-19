@@ -90,13 +90,16 @@
     </transition>
 
     <!-- 在线演示（GitHub Pages）提示：数据是预生成的，不调用模型 -->
-    <a v-if="demoInfo" class="pl-demo-badge" :href="demoInfo.repoUrl" target="_blank" rel="noopener">
+    <div v-if="demoInfo" class="pl-demo-badge">
       <strong>在线演示 · 模拟数据</strong>
       <span>不调用模型：输入原理会从 {{ demoInfo.count }} 个预生成实验中匹配</span>
-      <em>GitHub 查看完整版 →</em>
-    </a>
+      <nav>
+        <a v-if="demoInfo.homeUrl" :href="demoInfo.homeUrl">← 官网</a>
+        <a :href="demoInfo.repoUrl" target="_blank" rel="noopener">GitHub →</a>
+      </nav>
+    </div>
 
-    <!-- Quick 6-Experiment Switcher (left vertical pills) -->
+    <!-- Quick Experiment Switcher (left vertical pills) -->
     <nav class="pl-quick-nav" aria-label="经典实验快速切换">
       <button
         v-for="item in featuredList"
@@ -246,7 +249,7 @@ async function handleRepair(errorMessage) {
 }
 
 const accentColor = computed(() => currentSpec.value?.accentColor || '#d97706');
-const featuredList = computed(() => experiments.value.filter((i) => i.meta?.featured).slice(0, 6));
+const featuredList = computed(() => experiments.value.filter((i) => i.meta?.featured).slice(0, 7));
 
 function subjectLabel(s) {
   const map = { math: '数学', physics: '物理', traffic: '交通', finance: '经济', history: '历史', science: '通识' };

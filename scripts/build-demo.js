@@ -1,5 +1,7 @@
 /**
- * 构建可部署到 GitHub Pages 的静态演示版（输出到 docs/）。
+ * 构建 GitHub Pages 站点（输出到 docs/，随代码提交，由 .github/workflows/pages.yml 发布）：
+ *   docs/        官网，源文件在 website/
+ *   docs/demo/   在线体验（静态演示版），源文件在 demo/
  *
  *   npm run build:demo             用已提交的 demo/mock-data.json 构建
  *   npm run build:demo -- --snapshot   先从本地 data/experiments 重新快照演示数据再构建
@@ -12,7 +14,9 @@ const { createRequire } = require('module');
 
 const root = path.resolve(__dirname, '..');
 const demoDir = path.join(root, 'demo');
+const siteDir = path.join(root, 'website');
 const outDir = path.join(root, 'docs');
+const demoOutDir = path.join(outDir, 'demo');
 const dataFile = path.join(demoDir, 'mock-data.json');
 
 // vite / vue 装在 elpis 框架的依赖里，从那里解析
@@ -36,7 +40,9 @@ function snapshot() {
       const fa = a.meta?.featured ? 1 : 0;
       const fb = b.meta?.featured ? 1 : 0;
       if (fa !== fb) return fb - fa;
-      return String(a.id).localeCompare(String(b.id)); // 固定顺序，便于看 diff
+      // 与正式版列表同序：新的在前，第一个就是默认打开的实验
+      const byTime = String(b.meta?.createdAt || '').localeCompare(String(a.meta?.createdAt || ''));
+      return byTime || String(a.id).localeCompare(String(b.id));
     });
 
   fs.writeFileSync(dataFile, `${JSON.stringify({ sceneFrameHtml: SCENE_FRAME_HTML, experiments }, null, 1)}\n`);
@@ -52,6 +58,11 @@ async function main() {
   const vuePlugin = elpisRequire('@vitejs/plugin-vue');
   const vue = vuePlugin.default || vuePlugin;
 
+  // 官网是手写的静态文件，原样拷到站点根目录
+  fs.rmSync(outDir, { recursive: true, force: true });
+  fs.cpSync(siteDir, outDir, { recursive: true, filter: (src) => path.basename(src) !== '.DS_Store' });
+  fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
+
   await build({
     configFile: false,
     root: demoDir,
@@ -65,17 +76,16 @@ async function main() {
         },
       ],
     },
-    build: { outDir, emptyOutDir: true, chunkSizeWarningLimit: 1500 },
+    build: { outDir: demoOutDir, emptyOutDir: true, chunkSizeWarningLimit: 1500 },
     logLevel: 'warn',
   });
 
-  fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
   const size = (dir) =>
     fs.readdirSync(dir, { withFileTypes: true }).reduce((n, d) => {
       const p = path.join(dir, d.name);
       return n + (d.isDirectory() ? size(p) : fs.statSync(p).size);
     }, 0);
-  console.log(`demo built → docs/ (${(size(outDir) / 1024).toFixed(0)} KB)`);
+  console.log(`site built → docs/ (官网) + docs/demo/ (在线体验)，共 ${(size(outDir) / 1024).toFixed(0)} KB`);
 }
 
 main().catch((err) => {
