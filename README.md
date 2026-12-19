@@ -1,55 +1,222 @@
-# <img src="website/site/icon.svg" width="28" height="28" alt="" align="top"> Playlab · 万物互联实验室
+<div align="center">
 
-输入任意一个原理或道理，模型分析它的机制，现写一张能拖滑块的互动讲解图。
+<img src="website/site/icon.svg" width="72" height="72" alt="Elpis Playlab logo">
 
-**官网：<https://fsiaonma.github.io/elpis-playlab/>　线上体验：<https://fsiaonma.github.io/elpis-playlab/demo/>**
+# Elpis Playlab
 
-![潮汐实验截图](website/screenshots/tides.jpg)
+**Name a principle. Play with it.**
 
-> 线上体验使用预生成的模拟数据，不调用模型：输入原理时会从 27 个现成实验里匹配最接近的一个。
-> 要输入任意原理现场生成，需要按下面的方式本地运行并配置模型。
+Type any principle and a model works out its mechanism, writes an animation for that exact principle,<br>
+and the code is executed and checked before it reaches you. Built on [Elpis](https://github.com/fsiaonma/elpis).
 
-## 它怎么工作
+**English** · [简体中文](README.zh-CN.md)
 
-1. **原理分析**：模型把原理拆成因果链，设计 2~4 个控件和读数。
-2. **画面编写**：模型用 Canvas 2D 写出这个原理专属的动画代码。
-3. **运行校验**：代码在隔离进程里真实执行，用每个滑块的最小值和最大值各跑一遍，检查报错、无效读数、控件是否真的影响画面。
-4. **修复定稿**：发现问题就把报错交还给模型修，最多两轮；仍失败则明确报错，不会退回成空壳。
+[![Website](https://img.shields.io/badge/Website-elpis--playlab-a78bfa?style=flat-square)](https://fsiaonma.github.io/elpis-playlab/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Try%20in%20Browser-3fc48f?style=flat-square)](https://fsiaonma.github.io/elpis-playlab/demo/)
+[![Deploy Pages](https://img.shields.io/github/actions/workflow/status/fsiaonma/elpis-playlab/pages.yml?branch=main&style=flat-square&label=Pages)](https://github.com/fsiaonma/elpis-playlab/actions/workflows/pages.yml)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-5fa04e?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Built on Elpis](https://img.shields.io/badge/Built%20on-Elpis-5ee6ff?style=flat-square)](https://github.com/fsiaonma/elpis)
 
-生成的画面在无同源权限的沙箱 iframe 里运行。自动校验只保证能运行、控件有效，不保证科学上完全准确。
+[Website](https://fsiaonma.github.io/elpis-playlab/) · [Live Demo](https://fsiaonma.github.io/elpis-playlab/demo/) · [Features](#features) · [How It Works](#how-it-works) · [Quick Start](#quick-start) · [Configuration](#configuration) · [Project Structure](#project-structure)
 
-## 本地运行
+</div>
 
-本项目基于 [Elpis](https://github.com/fsiaonma/elpis) 框架，依赖写的是 `file:../elpis`，需要把它克隆到同级目录：
+---
+
+<p align="center">
+  <a href="https://fsiaonma.github.io/elpis-playlab/demo/">
+    <img src="website/screenshots/tides.jpg" alt="Playlab showing an interactive tide explainer: Earth with two tidal bulges, the Moon and Sun, a row of live readouts above the scene and sliders below" width="100%">
+  </a>
+</p>
+
+| Why rainbows have seven colours | How inflation happens | Why soap removes grease |
+| :---: | :---: | :---: |
+| [![Rainbow](website/screenshots/rainbow.jpg)](https://fsiaonma.github.io/elpis-playlab/demo/?id=exp-abad4586) | [![Inflation](website/screenshots/inflation.jpg)](https://fsiaonma.github.io/elpis-playlab/demo/?id=exp-977aec3c) | [![Soap](website/screenshots/soap.jpg)](https://fsiaonma.github.io/elpis-playlab/demo/?id=exp-6b4e5f47) |
+
+> *Every scene above was generated from a single sentence and is shown exactly as the model wrote it. The app interface is in Chinese.*
+
+---
+
+## Why Playlab?
+
+A paragraph tells you how something works. A picture you can adjust lets you see it.
+
+Most "interactive explainers" pick one of a few fixed templates, and anything outside those templates gets a generic chart. Playlab writes a new scene for every principle:
+
+- **Written for your principle** — The model breaks the principle into a causal chain, designs the controls and readouts, and writes a Canvas animation from scratch. Soap molecules, tidal bulges and supply curves each get their own drawing.
+- **Run before you see it** — Generated code is executed in an isolated process, once at every slider's minimum and maximum. Crashes, invalid readouts and controls that change nothing go back to the model for repair.
+- **Honest about its limits** — Automatic checks prove that a scene runs and that its controls work. They do not prove that it is scientifically exact, and every scene's explanation card says so.
+
+## Features
+
+| Capability | Description |
+| :--- | :--- |
+| **Any principle as input** | Free text, no preset list: physics, economics, biology, psychology, everyday sayings. The model decides what to draw and which quantities can be adjusted. |
+| **Controls that matter** | Sliders, toggles, option groups and action buttons, with value ranges set to real-world magnitudes. Scene presets jump straight to the most revealing cases. |
+| **Live readouts** | Key quantities are computed by the same code that draws the scene and shown in a row above it, so the numbers and the picture never disagree. |
+| **Explanation card** | Each scene comes with the model's analysis: the principle in plain words, the causal steps, and the simplified model used for the calculation. |
+| **Verification report** | Every experiment carries a score and a per-dimension report from the run check, including which problems were repaired. |
+| **Runtime self-repair** | If a scene throws an error in the browser, one click sends the error back to the model for a fix. |
+| **Plaza** | A permanent side panel lists every experiment, built-in and generated, with subject filters and likes. Each experiment has a shareable link. |
+| **Sandboxed execution** | Model-written code runs only inside an iframe without same-origin access. Code that touches the DOM, timers or the network is rejected during generation. |
+| **Bring your own model** | Any OpenAI-compatible endpoint works. Switch models by changing one field, or use a separate model just for writing scene code. |
+| **Admin dashboard** | An Elpis schema-driven dashboard at `/view/dashboard` manages the experiments in the plaza. |
+
+## How It Works
+
+```mermaid
+flowchart LR
+    P[Principle<br/>free text] --> A[1 · Analyse<br/>causal steps, controls,<br/>readouts]
+    A --> W[2 · Write<br/>Canvas 2D scene code<br/>update + render]
+    W --> C{3 · Run check<br/>static rules +<br/>isolated execution}
+    C -- problems --> R[4 · Repair<br/>up to 2 rounds]
+    R --> C
+    C -- passes --> S[Saved experiment<br/>+ verification report]
+    S --> F[Sandboxed iframe<br/>in the browser]
+```
+
+| Step | What happens |
+| :--- | :--- |
+| **1 · Analyse** | The model explains the principle, lists the causal steps, and designs the controls and the readouts that go with them. Plans that fail validation are redone, up to three attempts. |
+| **2 · Write** | The model writes the scene in plain JavaScript and Canvas 2D: an `update(dt, t, p)` function that advances the simulation and returns the readouts, and a `render(ctx, w, h, t, p, r)` function that draws it. |
+| **3 · Run check** | Static rules first reject code that reaches for the DOM, timers, the network, `eval` or `import`. The code is then executed in a separate Node.js process inside an empty `vm` context, with each slider at its minimum and maximum, each toggle and option, and two canvas sizes. The check looks for exceptions, non-finite readouts, controls with no visible effect, content drawn off-canvas and full-canvas background fills. |
+| **4 · Repair** | Problems are returned to the model with line numbers for up to two rounds. The version with the fewest problems that still runs is kept and saved. If nothing runs, generation fails with a clear error instead of falling back to an empty shell. |
+
+Progress is streamed to the page over Server-Sent Events, so each step is visible while it runs. A generation takes about 20 to 60 seconds with the default model.
+
+## Live Demo
+
+Try Playlab in your browser at **[fsiaonma.github.io/elpis-playlab/demo/](https://fsiaonma.github.io/elpis-playlab/demo/)**. No install, no account.
+
+The demo is the real frontend built as static files, with the backend replaced by an in-browser mock:
+
+- It ships **27 experiments**: 21 written by models and 6 hand-built flagship scenes.
+- It **does not call a model**. Typing a principle opens the closest match among the pre-generated experiments; if nothing is close enough, it says so and suggests prompts that work.
+- To generate a scene for any principle, run Playlab locally with your own model key.
+
+## Quick Start
+
+**Prerequisite:** Node.js **22** or later.
+
+Playlab is an application built on the [Elpis](https://github.com/fsiaonma/elpis) framework and depends on it as `file:../elpis`, so clone both into the same parent directory:
 
 ```bash
 git clone https://github.com/fsiaonma/elpis.git
 git clone https://github.com/fsiaonma/elpis-playlab.git
-cd elpis && npm install && cd ../elpis-playlab
-npm install
-cp config/config.local.example.js config/config.local.js   # 填入模型 apiKey
+
+cd elpis && npm install
+cd ../elpis-playlab && npm install
+
+cp config/config.local.example.js config/config.local.js   # add your model apiKey
 npm run build && npm start
 ```
 
-打开 <http://localhost:8031/view/lab>。
+Open **<http://localhost:8031/view/lab>**.
 
-模型走 OpenAI 兼容接口，默认用阿里云百炼上的 `deepseek-v4.1-flash`（单次生成约 20~60 秒）。可选模型和参数见 `config/config.local.example.js`。不配置 apiKey 时只能使用离线预设实验。
+> Without an `apiKey`, only the built-in offline experiments are available. `config/config.local.js` is git-ignored.
 
-## 常用命令
+## Configuration
 
-| 命令 | 作用 |
-|---|---|
-| `npm start` | 编译后端并启动服务（端口 8031） |
-| `npm run dev` | 开发模式，前后端自动重载 |
-| `npm run build` | 编译后端和前端 |
-| `npm run test:lab` | 运行测试（含沙箱校验器） |
-| `npm run build:demo` | 构建官网和线上体验到 `docs/` |
-| `npm run build:demo -- --snapshot` | 先用本地 `data/experiments` 刷新演示数据再构建 |
+The model is called through an OpenAI-compatible API. The default endpoint is Alibaba Cloud Model Studio (DashScope), where one key can call models from several vendors.
 
-## 目录
+Set the model in `config/config.local.js`:
 
-- `app/modules/lab/`：后端。`lab.generative.ts` 是生成链路和提示词，`lab.sandbox*.ts` 是运行校验，`lab.runtime.ts` 是画面运行时。
-- `app/pages/lab/`：前端页面。
-- `website/`：官网源文件（手写的静态页面）。
-- `demo/`：线上体验的入口、模拟后端和数据快照。
-- `docs/`：构建产物（官网在根目录，线上体验在 `docs/demo/`），推送后由 GitHub Actions 发布到 Pages。
+```js
+module.exports = {
+  ai: {
+    llm: {
+      models: {
+        qwen: {
+          model: 'deepseek-v4.1-flash',
+          apiKey: 'sk-...',
+          // codeModel: 'kimi-k3.1-pro',              // optional: a separate model for writing scene code
+          // thinking: true,                          // optional: deep thinking, adds 1–2 minutes per generation
+          // maxTokens: 8000,                         // optional: token limit per reply
+          // baseURL: 'https://api.deepseek.com/v1',  // optional: any other OpenAI-compatible service
+        },
+      },
+    },
+  },
+};
+```
+
+Or use environment variables:
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `LLM_API_KEY` | — | API key for the model endpoint. |
+| `LLM_MODEL` | `deepseek-v4.1-flash` | Model used for analysis and for writing scene code. |
+| `LLM_BASE_URL` | `https://dashscope.aliyuncs.com/compatible-mode/v1` | OpenAI-compatible endpoint. |
+| `PORT` | `8031` | HTTP server port. |
+
+### Choosing a Model
+
+Scene quality depends almost entirely on how well the model writes code.
+
+- **`deepseek-v4.1-flash`** (default) passed 10 of 10 new principles in our runs, at about 35 seconds each.
+- **`kimi-k3.1-pro`** produced the most detailed scenes but takes around two minutes.
+- The older aliases `qwen-max` and `qwen-plus` produce very plain scenes and are not recommended.
+
+Compare models side by side on your own prompts:
+
+```bash
+npm run build:modules
+NODE_PATH=./node_modules/@fsiaonma/elpis/node_modules \
+  node scripts/try-generate.js --model=kimi-k3.1-pro "How do tides form" "Diminishing marginal utility"
+```
+
+## Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm start` | Compile the backend and start the server on port 8031. |
+| `npm run dev` | Development mode with automatic rebuild and restart. |
+| `npm run build` | Compile the backend and build the frontend. |
+| `npm run test:lab` | Run the tests, including the sandbox checker. |
+| `npm run build:demo` | Build the website and the live demo into `docs/`. |
+| `npm run build:demo -- --snapshot` | Refresh the demo data from local `data/experiments`, then build. |
+
+## Project Structure
+
+```text
+elpis-playlab/
+├── app/
+│   ├── modules/lab/        Backend (NestJS)
+│   │   ├── lab.generative.ts     Generation pipeline and prompts
+│   │   ├── lab.sandbox*.ts       Static rules and isolated run check
+│   │   ├── lab.runtime.ts        Scene runtime and iframe host page
+│   │   └── lab.controller.ts     HTTP API under /api/lab
+│   └── pages/lab/          Frontend (Vue 3): stage, plaza, readouts, control dock
+├── model/playlab/          Schema config for the admin dashboard
+├── config/                 Default config and local config example
+├── website/                Official site source (hand-written static pages)
+├── demo/                   Live demo entry, in-browser mock API and data snapshot
+├── docs/                   Build output published to GitHub Pages
+├── scripts/                Demo build, tests and model comparison
+└── sdd/                    Spec, plan and task documents
+```
+
+### HTTP API
+
+| Endpoint | Description |
+| :--- | :--- |
+| `POST /api/lab/generate/stream` | Generate an experiment from a prompt. Streams progress and the result over SSE. |
+| `GET /api/lab/list` | List experiments, optionally filtered by `subject` and `keyword`. |
+| `GET /api/lab/detail?id=` | Get one experiment, including its scene code and verification report. |
+| `POST /api/lab/repair` | Send a browser runtime error back to the model and get a fixed experiment. |
+| `POST /api/lab/like` | Like an experiment. |
+| `GET /api/lab/config` | Runtime info: whether a model is configured, the model name and the scene host page. |
+
+## Security Model
+
+Model-written code is treated as untrusted at every stage:
+
+- **Before execution** — static rules reject access to `document`, `window`, timers, network APIs, `eval`, `Function`, `import`, `require` and `constructor`.
+- **During the run check** — the code runs in a separate Node.js process with an empty environment, a 192 MB heap limit and a 15-second kill timer. Where Node.js supports it, the process is started with the permission model, so it cannot write files or spawn child processes. The code itself runs inside an empty `vm` context with a mocked Canvas.
+- **In the browser** — scenes run in an `<iframe sandbox="allow-scripts">` without same-origin access and talk to the page only through `postMessage`.
+
+## Related
+
+- **[Elpis](https://github.com/fsiaonma/elpis)** ([Docs](https://fsiaonma.github.io/elpis/)) — The NestJS + Vue 3 framework that provides module scanning, layered configuration, the build pipeline and the server for Playlab.
+- **[Elpis Eval](https://github.com/fsiaonma/elpis-eval)** — Evidence-based evaluation for AI products.
+- **[Elpis RAG](https://github.com/fsiaonma/elpis-rag)** — Self-hosted knowledge base and RAG platform.
