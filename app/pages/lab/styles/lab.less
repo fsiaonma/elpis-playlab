@@ -25,6 +25,11 @@ body,
   --glass-bg-strong: rgba(10, 16, 29, 0.86);
   --glass-border: rgba(255, 255, 255, 0.11);
   --glass-highlight: rgba(255, 255, 255, 0.22);
+  /* 左右侧栏等宽，与中间画面框之间留相同的间距 */
+  --pl-rail-edge: 14px;
+  --pl-rail-w: 138px;
+  --pl-rail-gap: 18px;
+  --pl-stage-side: calc(var(--pl-rail-edge) + var(--pl-rail-w) + var(--pl-rail-gap));
 }
 
 .pl-canvas {
@@ -393,7 +398,8 @@ body,
 /* Left Quick Switcher */
 .pl-quick-nav {
   position: fixed;
-  left: 14px;
+  left: var(--pl-rail-edge);
+  width: var(--pl-rail-w);
   top: 50%;
   transform: translateY(-50%);
   z-index: 12;
@@ -440,14 +446,14 @@ body,
 /* Right Telemetry Readout Stack */
 .pl-readouts {
   position: fixed;
-  right: 14px;
+  right: var(--pl-rail-edge);
   top: 50%;
   transform: translateY(-50%);
   z-index: 12;
   display: flex;
   flex-direction: column;
   gap: 9px;
-  width: 138px;
+  width: var(--pl-rail-w);
 }
 
 .pl-readout-card {
@@ -1168,8 +1174,8 @@ body,
 .pl-gen-stage {
   position: fixed;
   top: 136px;
-  left: 152px;
-  right: 168px;
+  left: var(--pl-stage-side);
+  right: var(--pl-stage-side);
   z-index: 5;
   min-height: 200px;
   border-radius: 22px;
@@ -1246,7 +1252,7 @@ body,
   background: rgba(8, 13, 25, 0.95);
   position: fixed;
   top: 136px;
-  right: 168px;
+  right: var(--pl-stage-side);
   z-index: 18;
   width: min(360px, calc(100vw - 36px));
   max-height: calc(100vh - 380px);
