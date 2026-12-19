@@ -1,0 +1,38 @@
+/* Playlab 广场后台：schema 表格铺满主内容区，避免右侧大块空白 */
+.el-main .schema-view .table-panel {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.el-main .schema-view .schema-table {
+	width: 100%;
+}
+
+.el-main .schema-view .schema-table .table {
+	width: 100%;
+}
+
+.el-main .schema-view .schema-table .el-table__inner-wrapper,
+.el-main .schema-view .schema-table .el-table__header-wrapper,
+.el-main .schema-view .schema-table .el-table__body-wrapper {
+	width: 100%;
+}
+
+.el-main .schema-view .schema-table .el-table {
+	width: 100% !important;
+}
+
+.el-main .schema-view .schema-table table.el-table__header,
+.el-main .schema-view .schema-table table.el-table__body {
+	width: 100% !important;
+	table-layout: fixed;
+}
+
+/* 吸收多余横向空间：标题与原始题目列优先变宽 */
+.el-main .schema-view .schema-table .el-table__header th:nth-child(2),
+.el-main .schema-view .schema-table .el-table__body td:nth-child(2),
+.el-main .schema-view .schema-table .el-table__header th:nth-child(9),
+.el-main .schema-view .schema-table .el-table__body td:nth-child(9) {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

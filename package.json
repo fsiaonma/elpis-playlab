@@ -1,0 +1,27 @@
+{
+  "name": "elpis-playlab",
+  "version": "0.1.0",
+  "description": "万物互动实验室（Elpis Playlab）— 把课本/概念 15 秒变成能玩的 2.5D 小实验",
+  "private": true,
+  "scripts": {
+    "build:modules": "tsc -p tsconfig.json",
+    "build:modules:watch": "tsc -w -p tsconfig.json",
+    "build:dev": "_ENV='local' node --max_old_space_size=4096 ./build.js",
+    "build:prod": "_ENV='production' node --max_old_space_size=4096 ./build.js",
+    "build": "npm run build:modules && npm run build:prod",
+    "dev": "npm run build:modules && concurrently -n vite,tsc,server \"npm run build:dev\" \"npm run build:modules:watch\" \"_ENV='local' PORT=${PORT:-8031} nodemon --watch dist --delay 1 ./server.js\"",
+    "start": "npm run build:modules && _ENV='local' PORT=${PORT:-8031} node ./server.js",
+    "build:demo": "npm run build:modules && node scripts/build-demo.js",
+    "test:lab": "npm run build:modules && NODE_PATH=./node_modules/@fsiaonma/elpis/node_modules node scripts/test-lab.js"
+  },
+  "dependencies": {
+    "@fsiaonma/elpis": "file:../elpis"
+  },
+  "devDependencies": {
+    "@types/express": "^5",
+    "@types/node": "^22",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.9",
+    "typescript": "^6"
+  }
+}
