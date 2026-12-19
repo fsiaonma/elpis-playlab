@@ -1,4 +1,4 @@
-# Playlab · 万物互动实验室
+# <img src="website/site/icon.svg" width="28" height="28" alt="" align="top"> Playlab · 万物互动实验室
 
 输入任意一个原理或道理，模型分析它的机制，现写一张能拖滑块的互动讲解图。
 

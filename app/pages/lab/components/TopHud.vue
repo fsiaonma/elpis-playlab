@@ -1,7 +1,15 @@
 <template>
   <header class="pl-hud">
     <div class="pl-brand" @click="$emit('open-plaza')">
-      <span class="pl-brand-dot" :style="{ background: accentColor }"></span>
+      <!-- Playlab 图标：烧瓶里一个播放键，底色跟随当前实验的主题色 -->
+      <svg class="pl-brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" :fill="accentColor" />
+        <g fill="none" stroke="#04131d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.6 6.6h6.8" />
+          <path d="M14 6.6v6.1L8.4 22.4a2.1 2.1 0 0 0 1.8 3.2h11.6a2.1 2.1 0 0 0 1.8-3.2L18 12.7V6.6" />
+        </g>
+        <path d="M14.1 16.9v5.4a.6.6 0 0 0 .9.5l4.5-2.7a.6.6 0 0 0 0-1l-4.5-2.7a.6.6 0 0 0-.9.5z" fill="#04131d" />
+      </svg>
       <span class="pl-brand-name">Playlab</span>
       <span class="pl-brand-sub">万物互动实验室</span>
     </div>
