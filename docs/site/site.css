@@ -11,9 +11,9 @@
   --ink-2: #c6cfdb;
   --ink-3: #8391a5;
   --ink-4: #65728a;
-  --accent: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --on-accent: #04131d;
+  --accent: #a78bfa;
+  --accent-hover: #c4b5fd;
+  --on-accent: #170b33;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -45,12 +45,12 @@ code {
   font: 0.88em var(--mono);
   padding: 2px 6px;
   border-radius: 5px;
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(167, 139, 250, 0.12);
   color: #bae6fd;
   overflow-wrap: anywhere;
 }
 
-::selection { background: rgba(56, 189, 248, 0.34); color: #fff; }
+::selection { background: rgba(167, 139, 250, 0.34); color: #fff; }
 
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
 
@@ -96,7 +96,7 @@ html[data-lang='zh'] .seg [data-set='zh'] { background: var(--ink); color: var(-
   inset: 0 -200px -120px;
   pointer-events: none;
   background:
-    radial-gradient(680px 420px at 76% 22%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(680px 420px at 76% 22%, rgba(167, 139, 250, 0.14), transparent 70%),
     radial-gradient(520px 380px at 12% 70%, rgba(167, 139, 250, 0.09), transparent 70%),
     radial-gradient(rgba(226, 232, 240, 0.14) 1px, transparent 1.2px) 0 0 / 26px 26px;
   -webkit-mask-image: radial-gradient(1000px 620px at 60% 30%, #000 15%, transparent 78%);
@@ -156,7 +156,7 @@ html[data-lang='zh'] .lead { font-size: 17px; line-height: 1.85; max-width: 36em
 .btn:hover { transform: translateY(-2px); border-color: var(--ink-2); background: rgba(226, 232, 240, 0.06); }
 .btn b { font-weight: 400; transition: transform 0.25s; }
 .btn:hover b { transform: translateX(3px); }
-.btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: 0 6px 22px rgba(56, 189, 248, 0.28); }
+.btn-main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; box-shadow: 0 6px 22px rgba(167, 139, 250, 0.28); }
 .btn-main:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--on-accent); }
 
 .install {
@@ -190,7 +190,7 @@ html[data-lang='zh'] .lead { font-size: 17px; line-height: 1.85; max-width: 36em
   content: '';
   position: absolute;
   inset: 8% 6% -6%;
-  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.22), transparent);
+  background: radial-gradient(closest-side, rgba(167, 139, 250, 0.22), transparent);
   filter: blur(50px);
 }
 
@@ -342,7 +342,7 @@ html[data-lang='zh'] .head p { font-size: 15.5px; line-height: 1.85; }
   padding: 44px;
   border: 1px solid var(--line-2);
   border-radius: 24px;
-  background: radial-gradient(520px 260px at 0% 0%, rgba(56, 189, 248, 0.14), transparent 70%), radial-gradient(480px 260px at 100% 100%, rgba(167, 139, 250, 0.1), transparent 70%), var(--surface);
+  background: radial-gradient(520px 260px at 0% 0%, rgba(167, 139, 250, 0.14), transparent 70%), radial-gradient(480px 260px at 100% 100%, rgba(167, 139, 250, 0.1), transparent 70%), var(--surface);
 }
 
 .band h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; }
