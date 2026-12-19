@@ -1,6 +1,6 @@
 <template>
   <header class="pl-hud">
-    <div class="pl-brand">
+    <a class="pl-brand" :href="homeUrl" title="回到官网首页">
       <!-- Playlab 图标：烧瓶里一个播放键，底色跟随当前实验的主题色 -->
       <svg class="pl-brand-icon" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="8" :fill="accentColor" />
@@ -12,7 +12,7 @@
       </svg>
       <span class="pl-brand-name">Playlab</span>
       <span class="pl-brand-sub">万物互联实验室</span>
-    </div>
+    </a>
 
     <form class="pl-prompt-bar" @submit.prevent="submit">
       <input
@@ -55,6 +55,7 @@ const props = defineProps({
   generating: { type: Boolean, default: false },
   accentColor: { type: String, default: '#d97706' },
   demo: { type: Boolean, default: false },
+  homeUrl: { type: String, default: '/' },
 });
 
 const emit = defineEmits(['generate', 'open-plaza', 'open-photo']);

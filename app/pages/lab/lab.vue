@@ -22,6 +22,7 @@
       :generating="generating"
       :accent-color="accentColor"
       :demo="Boolean(demoInfo)"
+      :home-url="demoInfo?.homeUrl || SITE_URL"
       @generate="handleGenerate"
       @open-plaza="showPlaza = true"
       @open-photo="showPhoto = true"
@@ -89,19 +90,6 @@
       </aside>
     </transition>
 
-    <!-- 在线演示（GitHub Pages）提示：数据是预生成的，不调用模型 -->
-    <div
-      v-if="demoInfo"
-      class="pl-demo-badge"
-      :title="`不调用模型：输入原理会从 ${demoInfo.count} 个预生成实验中匹配`"
-    >
-      <strong>在线演示 · 模拟数据</strong>
-      <nav>
-        <a v-if="demoInfo.homeUrl" :href="demoInfo.homeUrl">← 官网</a>
-        <a :href="demoInfo.repoUrl" target="_blank" rel="noopener">GitHub →</a>
-      </nav>
-    </div>
-
     <!-- 4-Agent SSE Generation Pipeline -->
     <AgentPipeline :visible="pipelineVisible" :steps="agentSteps" :error="genError" @close="pipelineVisible = false" />
 
@@ -157,6 +145,9 @@ import PhotoModal from './components/PhotoModal.vue';
 import { PlaylabStage } from './engine/stage.js';
 import './styles/lab.less';
 
+// 点左上角的项目名称 / logo 回官网首页；线上体验里是相对路径 ../
+const SITE_URL = 'https://fsiaonma.github.io/elpis-playlab/';
+
 const canvasEl = ref(null);
 const experiments = ref([]);
 const currentSpec = ref(null);
@@ -179,7 +170,7 @@ const dockInset = ref(220);
 const topInset = ref(136);
 const genError = ref('');
 const repairing = ref(false);
-// 仅在线演示版有值：{ repoUrl, count }，由模拟后端的 /api/lab/config 给出
+// 仅在线演示版有值：{ repoUrl, homeUrl, count }，由模拟后端的 /api/lab/config 给出
 const demoInfo = ref(null);
 const isGenerated = computed(() => currentSpec.value?.template === 'generated');
 

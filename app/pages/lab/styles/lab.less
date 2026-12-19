@@ -62,7 +62,7 @@ body,
   right: 18px;
   z-index: 20;
   display: grid;
-  /* 输入框居中，品牌在左；右侧一格留给在线演示提示 */
+  /* 输入框居中，品牌在左 */
   grid-template-columns: minmax(0, 1fr) minmax(0, 590px) minmax(0, 1fr);
   align-items: center;
   gap: 14px;
@@ -82,6 +82,14 @@ body,
   padding: 9px 15px;
   border-radius: 999px;
   white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s;
+
+  &:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255, 255, 255, 0.24);
+  }
 }
 
 .pl-brand-icon {
@@ -1298,61 +1306,6 @@ body,
   background: rgba(167, 139, 250, 0.18);
   color: #c4b5fd;
   border-color: rgba(167, 139, 250, 0.45);
-}
-
-/* ===== 在线演示提示（仅 GitHub Pages 演示版显示）：放在顶栏右侧空出来的位置 ===== */
-.pl-demo-badge {
-  .glass();
-  position: fixed;
-  top: 14px;
-  right: 18px;
-  z-index: 21;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 48px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border-color: rgba(251, 191, 36, 0.4);
-  color: #cbd5e1;
-  font-size: 11px;
-  white-space: nowrap;
-
-  strong {
-    color: #fde68a;
-    font-size: 12px;
-  }
-  span {
-    display: none;
-  }
-  nav {
-    display: flex;
-    gap: 10px;
-  }
-  a {
-    color: #7dd3fc;
-    font-weight: 700;
-    text-decoration: none;
-    &:hover {
-      color: #bae6fd;
-    }
-  }
-}
-
-/* 顶栏放不下时，提示挪到顶栏下面一行 */
-@media (max-width: 1240px) {
-  .pl-demo-badge {
-    top: 66px;
-    right: auto;
-    left: var(--pl-stage-cx);
-    transform: translateX(-50%);
-    height: 24px;
-    padding: 0 12px;
-    max-width: calc(100vw - 24px);
-  }
-  .pl-root:has(.pl-demo-badge) .pl-title-strip {
-    top: 96px;
-  }
 }
 
 /* ===== 窄屏：广场收成左侧抽屉，由顶栏的「广场」按钮打开 ===== */
