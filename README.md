@@ -98,14 +98,13 @@ The demo is the real frontend built as static files, with the backend replaced b
 
 **Prerequisite:** Node.js **22** or later.
 
-Playlab is an application built on the [Elpis](https://github.com/fsiaonma/elpis) framework and depends on it as `file:../elpis`, so clone both into the same parent directory:
+Playlab uses [Elpis](https://github.com/fsiaonma/elpis) 2.2.0 from npm.
 
 ```bash
-git clone https://github.com/fsiaonma/elpis.git
 git clone https://github.com/fsiaonma/elpis-playlab.git
 
-cd elpis && npm install
-cd ../elpis-playlab && npm install
+cd elpis-playlab
+npm ci
 
 cp config/config.local.example.js config/config.local.js   # add your model apiKey
 npm run build && npm start

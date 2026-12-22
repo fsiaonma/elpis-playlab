@@ -98,14 +98,13 @@ flowchart LR
 
 **环境要求：** Node.js **22** 或更高版本。
 
-Playlab 是基于 [Elpis](https://github.com/fsiaonma/elpis) 框架的业务仓库，依赖写的是 `file:../elpis`，所以要把两个仓库克隆到同一个目录下：
+Playlab 从 npm 安装 [Elpis](https://github.com/fsiaonma/elpis) 2.2.0。
 
 ```bash
-git clone https://github.com/fsiaonma/elpis.git
 git clone https://github.com/fsiaonma/elpis-playlab.git
 
-cd elpis && npm install
-cd ../elpis-playlab && npm install
+cd elpis-playlab
+npm ci
 
 cp config/config.local.example.js config/config.local.js   # 填入模型 apiKey
 npm run build && npm start
