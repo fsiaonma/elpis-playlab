@@ -37,6 +37,23 @@ and the code is executed and checked before it reaches you. Built on [Elpis](htt
 
 ---
 
+## Elpis 3.0.0 · Repair an experiment slider
+
+Experiment template → validation → repair
+
+Set the minimum to 50, the maximum to 10 and the default to 999. Repair inverted slider bounds and reset an out-of-range default to the midpoint.
+
+[`playlab.repair`](https://fsiaonma.github.io/elpis-playlab/site/business.html) · [Rules](sdd/elpis-3/business.md) · [Implementation](app/modules/lab/lab.eval.ts) · [Replay](scripts/business/replay.cjs)
+
+From the repository root with Node.js 22.12+ and `@fsiaonma/elpis@3.0.0`, run the following checks. The replay uses synthetic data and a fixed model. It covers denial and answer correction. Production access and model quality need separate verification.
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## Why Playlab?
 
 A paragraph tells you how something works. A picture you can adjust lets you see it.
@@ -98,7 +115,7 @@ The demo is the real frontend built as static files, with the backend replaced b
 
 **Prerequisite:** Node.js **22** or later.
 
-Playlab uses [Elpis](https://github.com/fsiaonma/elpis) 2.2.0 from npm.
+Playlab uses [Elpis](https://github.com/fsiaonma/elpis) 3.0.0 from npm.
 
 ```bash
 git clone https://github.com/fsiaonma/elpis-playlab.git
@@ -217,5 +234,5 @@ Model-written code is treated as untrusted at every stage:
 ## Related
 
 - **[Elpis](https://github.com/fsiaonma/elpis)** ([Docs](https://fsiaonma.github.io/elpis/)) — The NestJS + Vue 3 framework that provides module scanning, layered configuration, the build pipeline and the server for Playlab.
-- **[Elpis Eval](https://github.com/fsiaonma/elpis-eval)** — Evidence-based evaluation for AI products.
+- [Elpis Eval](https://fsiaonma.github.io/elpis/en/index.html#guide/eval.md)
 - **[Elpis RAG](https://github.com/fsiaonma/elpis-rag)** — Self-hosted knowledge base and RAG platform.
