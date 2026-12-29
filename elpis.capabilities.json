@@ -1,0 +1,17 @@
+[
+  {
+    "id": "playlab.repair",
+    "purpose": "修复实验滑块范围",
+    "contract": "{ target: \"experiment-01\" } → { repaired, min, max, defaultValue }",
+    "implementation": "app/modules/lab/lab.eval.ts#LabEvalService.verifyAndRepair",
+    "entries": [
+      "app/modules/lab/lab.orchestrator.ts"
+    ],
+    "skills": [
+      "check-playlab"
+    ],
+    "rules": "sdd/elpis-3/business.md",
+    "evidence": "sdd/elpis-3/business.md#decision",
+    "verify": "scripts/business/check.cjs"
+  }
+]
