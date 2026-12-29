@@ -37,6 +37,23 @@
 
 ---
 
+## Elpis 3.0.0 · 修复实验滑块范围
+
+实验模板 → 参数校验 → 自动修复
+
+把滑块最小值设成 50、最大值设成 10、默认值设成 999。滑块上下限倒置时把最大值修复为最小值加 10，越界默认值回到中点。
+
+[`playlab.repair`](https://fsiaonma.github.io/elpis-playlab/site/business.html) · [业务依据](sdd/elpis-3/business.md) · [业务实现](app/modules/lab/lab.eval.ts) · [运行回放](scripts/business/replay.cjs)
+
+在本仓库根目录使用 Node.js 22.12+ 和 `@fsiaonma/elpis@3.0.0`。合成数据与固定模型用于验证授权拒绝和回答修复。生产授权和模型质量需要另行验证。
+
+```sh
+npm ci --ignore-scripts
+npm run build:modules
+npm run verify:impact
+npm run verify:business
+```
+
 ## 为什么做 Playlab
 
 一段话是告诉你，一张能拨动的图是让你看见。
@@ -98,7 +115,7 @@ flowchart LR
 
 **环境要求：** Node.js **22** 或更高版本。
 
-Playlab 从 npm 安装 [Elpis](https://github.com/fsiaonma/elpis) 2.2.0。
+Playlab 从 npm 安装 [Elpis](https://github.com/fsiaonma/elpis) 3.0.0。
 
 ```bash
 git clone https://github.com/fsiaonma/elpis-playlab.git
@@ -217,5 +234,5 @@ elpis-playlab/
 ## 相关项目
 
 - **[Elpis](https://github.com/fsiaonma/elpis)**（[文档](https://fsiaonma.github.io/elpis/)）— Playlab 底层的 NestJS + Vue 3 框架，提供模块扫描、分层配置、构建流程和服务端。
-- **[Elpis Eval](https://github.com/fsiaonma/elpis-eval)** — 用证据评估 AI 产品。
+- [Elpis Eval](https://fsiaonma.github.io/elpis/#guide/eval.md)
 - **[Elpis RAG](https://github.com/fsiaonma/elpis-rag)** — 可自托管的知识库与 RAG 平台。
